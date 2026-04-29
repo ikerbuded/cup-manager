@@ -1,0 +1,70 @@
+<div class="bg-white rounded-3xl shadow-md border border-slate-100 overflow-hidden">
+	<div class="bg-primary px-6 py-5 flex justify-between items-center relative overflow-hidden">
+		<div class="absolute top-0 right-0 w-24 h-24 bg-secondary/10 rounded-full -mr-8 -mt-8"></div>
+
+		<div class="flex items-center gap-3 relative z-10">
+			<span class="w-1.5 h-6 bg-secondary rounded-full"></span>
+			<h3 class="text-white font-black uppercase tracking-tighter text-xl italic">{{ titol }}</h3>
+		</div>
+		<span class="relative z-10 text-[9px] font-black text-white bg-white/10 px-3 py-1 rounded-full uppercase tracking-[0.15em] backdrop-blur-sm">
+			Fase de Grups
+		</span>
+	</div>
+
+	<div class="w-full">
+		<table class="w-full text-left">
+			<thead>
+				<tr class="bg-slate-50/80 text-[9px] md:text-[10px] uppercase tracking-[0.2em] text-slate-500 font-extrabold border-b border-slate-100">
+					<th class="py-4 px-4 text-center">#</th>
+					<th class="py-4 px-2">Equip</th>
+					<th class="py-4 px-2 text-center">PJ</th>
+					<th class="py-4 px-2 text-center">DG</th>
+					<th class="py-4 px-4 text-center">PTS</th>
+				</tr>
+			</thead>
+			<tbody class="divide-y divide-slate-50">
+				{% for equip in equips %}
+					<tr class="hover:bg-slate-50/50 transition-colors group">
+						<td class="py-5 px-4 text-center">
+							<span class="text-sm font-black {% if loop.index <= 2 %}text-primary{% else %}text-slate-300{% endif %}">
+								{{ loop.index }}
+							</span>
+						</td>
+
+						<td class="py-5 px-2">
+							<div class="flex items-center gap-3">
+								<div class="w-9 h-9 md:w-11 md:h-11 bg-white border border-slate-100 rounded-full p-1.5 shadow-sm transition-transform group-hover:scale-110">
+									<img class="w-full h-full object-contain" src="{{ equip.escut ? asset('uploads/escuts/' ~ equip.escut) : asset('images/default-escut.svg') }}" alt="Escut">
+								</div>
+								<span class="text-xs md:text-sm font-bold text-primary uppercase tracking-tight truncate max-w-[110px] md:max-w-none">
+									{{ equip.nom }}
+								</span>
+							</div>
+						</td>
+
+						<td class="py-5 px-2 text-center">
+							<span class="text-[11px] font-black text-slate-500 bg-slate-100 px-2 py-1 rounded-md">
+								{{ equip.partitsJugats }}
+							</span>
+						</td>
+
+						<td class="py-5 px-2 text-center">
+							{% set diferencia = equip.golsfavor - equip.golsContra %}
+							<span class="text-xs font-bold {{ diferencia >= 0 ? 'text-emerald-500' : 'text-red-400' }}">
+								{{ diferencia > 0 ? '+' : '' }}{{ diferencia }}
+							</span>
+						</td>
+
+						<td class="py-5 px-4 text-center">
+							<div class="inline-flex items-center justify-center w-8 h-8 md:w-10 md:h-10 rounded-xl bg-secondary text-white shadow-lg shadow-slate-200">
+								<span class="text-xs md:text-sm font-black italic">
+									{{ equip.punts }}
+								</span>
+							</div>
+						</td>
+					</tr>
+				{% endfor %}
+			</tbody>
+		</table>
+	</div>
+</div>

@@ -1,0 +1,70 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Fase Final - Jornades Esportives IBC{% endblock %}
+
+{% block body %}
+<div class="bg-surface min-h-screen py-12">
+    <section class="max-w-6xl mx-auto px-4">
+        
+        <div class="text-center mb-16">
+            <h2 class="text-4xl md:text-6xl font-black text-primary uppercase italic tracking-tighter brand-font">
+                Fase Final
+            </h2>
+            <div class="h-1.5 w-24 bg-secondary mx-auto mt-4 mb-2"></div>
+            <p class="text-slate-400 font-bold uppercase text-[10px] tracking-[0.3em]">El camí cap a la glòria</p>
+        </div>
+
+        <div class="flex flex-col md:flex-row items-center justify-center gap-8 lg:gap-0">
+            <div class="flex flex-col gap-12 w-full md:w-72">
+                <h3 class="text-center text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">Semifinals</h3>
+                
+                <div class="relative">
+                    {{ include('_components/_bracket_card.html.twig', {
+                        'partit': semis[0]|default(null), 
+                        'titol': 'Semifinal 1'
+                    }) }}
+                    <div class="hidden md:block absolute -right-8 top-1/2 w-8 h-px bg-outline-variant"></div>
+                </div>
+
+                <div class="relative">
+                    {{ include('_components/_bracket_card.html.twig', {
+                        'partit': semis[1]|default(null), 
+                        'titol': 'Semifinal 2'
+                    }) }}
+                    <div class="hidden md:block absolute -right-8 top-1/2 w-8 h-px bg-outline-variant"></div>
+                </div>
+            </div>
+
+            <div class="hidden md:block w-px h-64 bg-outline-variant self-center relative">
+                <div class="absolute right-0 top-1/2 -translate-y-1/2 w-8 h-px bg-outline-variant"></div>
+            </div>
+
+            <div class="w-full md:w-80 md:ml-8">
+                <h3 class="text-center text-[10px] font-black text-amber-600 uppercase tracking-widest mb-2 italic">Gran Final</h3>
+                
+                <div class="p-1 bg-gradient-to-br from-amber-400 via-yellow-500 to-amber-700 rounded-[2.5rem] shadow-2xl shadow-amber-200/50">
+                    <div class="bg-white rounded-[2.3rem] p-1">
+                        {{ include('_components/_bracket_card.html.twig', {
+                            'partit': final|default(null), 
+                            'titol': 'Final'
+                        }) }}
+                    </div>
+                </div>
+
+                <div class="mt-6 text-center text-amber-500">
+                    <span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1">trophy</span>
+                </div>
+            </div>
+
+        </div>
+
+        {% if semis is empty and final is empty %}
+            <div class="mt-20 text-center p-10 border-2 border-dashed border-outline-variant rounded-3xl">
+                <span class="material-symbols-outlined text-outline text-4xl mb-3">event_upcoming</span>
+                <p class="text-outline font-medium uppercase text-xs tracking-widest">Els emparellaments es generaran al finalitzar la fase de grups</p>
+            </div>
+        {% endif %}
+
+    </section>
+</div>
+{% endblock %}

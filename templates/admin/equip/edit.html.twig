@@ -1,0 +1,65 @@
+{% extends 'admin.html.twig' %}
+
+{% block body %}
+	<div class="max-w-3xl mx-auto pb-20 px-4">
+
+		<header class="mb-10 flex items-center justify-between">
+			<div>
+				<a href="{{ path('app_admin_equip_new') }}" class="text-xs font-bold text-slate-400 uppercase tracking-widest flex items-center gap-2 hover:text-primary transition-all">
+					<span class="material-symbols-outlined text-sm">arrow_back</span>
+					Tornar al llistat
+				</a>
+				<h1 class="text-4xl font-black text-primary tracking-tighter uppercase italic mt-2">
+					Editar Equip
+				</h1>
+			</div>
+
+			<div class="w-20 h-20 bg-white rounded-2xl shadow-sm border border-slate-100 p-2">
+				<img class="w-full h-full object-contain" src="{{ equip.escut ? asset('uploads/escuts/' ~ equip.escut) : asset('images/default-escut.svg') }}">
+			</div>
+		</header>
+
+		<div class="bg-white rounded-[2.5rem] p-8 md:p-12 shadow-xl shadow-slate-200/50 border border-slate-100">
+			{{ form_start(form, {'attr': {'class': 'space-y-8'}}) }}
+
+			<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+				<div class="space-y-2">
+					<label class="text-[11px] font-black text-slate-400 uppercase tracking-widest ml-1">Nom de l'Equip</label>
+					{{ form_widget(form.nom, {'attr': {'class': 'w-full px-5 py-4 bg-slate-50 border border-slate-100 rounded-2xl focus:ring-4 focus:ring-primary/5 focus:bg-white transition-all font-bold text-primary text-lg'}}) }}
+				</div>
+
+				<div class="space-y-2">
+					<label class="text-[11px] font-black text-slate-400 uppercase tracking-widest ml-1">Grup</label>
+					{{ form_widget(form.grup, {'attr': {'class': 'w-full px-5 py-4 bg-slate-50 border border-slate-100 rounded-2xl focus:ring-4 focus:ring-primary/5 focus:bg-white transition-all font-bold text-primary text-lg'}}) }}
+				</div>
+			</div>
+
+			<div class="space-y-2">
+				<label class="text-[11px] font-black text-slate-400 uppercase tracking-widest ml-1">Color de l'Equip</label>
+				{{ form_widget(form.color, {'attr': {'class': 'w-full h-14 bg-slate-50 border border-slate-100 rounded-2xl p-1 cursor-pointer'}}) }}
+			</div>
+
+			<div class="space-y-2">
+				<label class="text-[11px] font-black text-slate-400 uppercase tracking-widest ml-1">Actualitzar Escut</label>
+				<div class="bg-slate-50 border-2 border-dashed border-slate-200 rounded-2xl p-8 text-center hover:border-secondary transition-colors group">
+					<span class="material-symbols-outlined text-slate-300 group-hover:text-secondary mb-2 text-4xl">cloud_upload</span>
+					{{ form_widget(form.escut, {'attr': {'class': 'text-sm text-slate-500 w-full cursor-pointer'}}) }}
+					<p class="text-[10px] text-slate-400 mt-2 italic text-center uppercase font-bold tracking-tighter">Deixa-ho buit per mantenir l'actual</p>
+				</div>
+			</div>
+
+			<div class="pt-4 flex flex-col md:flex-row gap-4">
+				<button class="flex-1 bg-primary text-white py-5 rounded-2xl font-black text-sm uppercase tracking-[0.2em] shadow-xl shadow-primary/20 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-3" type="submit">
+					Guardar Canvis
+					<span class="material-symbols-outlined text-lg">check_circle</span>
+				</button>
+
+				<a href="{{ path('app_admin_equip_new') }}" class="px-8 py-5 rounded-2xl font-black text-sm text-slate-400 uppercase tracking-widest hover:bg-slate-50 transition-all text-center">
+					Cancel·lar
+				</a>
+			</div>
+
+			{{ form_end(form) }}
+		</div>
+	</div>
+{% endblock %}

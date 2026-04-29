@@ -1,0 +1,81 @@
+{% extends 'admin.html.twig' %}
+
+{% block title %}Registre d'Activitat
+{% endblock %}
+
+{% block body %}
+	<div class="container mx-auto px-4 py-8">
+		<div class="flex justify-between items-center mb-8">
+			<div>
+				<h1 class="text-3xl font-black text-primary uppercase italic tracking-tighter">Historial d'Activitat</h1>
+			</div>
+			<div class="bg-slate-100 px-4 py-2 rounded-2xl border border-slate-200">
+				<span class="text-xs font-bold text-slate-400 uppercase">Registres:</span>
+				<span class="text-sm font-black text-primary">{{ logs|length }}</span>
+			</div>
+		</div>
+
+		<div class="bg-white rounded-3xl shadow-xl border border-slate-100 overflow-hidden">
+			<div class="overflow-x-auto">
+				<table class="w-full text-left border-collapse">
+					<thead>
+						<tr class="bg-slate-50 text-[10px] uppercase tracking-[0.2em] text-slate-400 font-extrabold border-b border-slate-100">
+							<th class="py-4 px-6 text-center w-32">Data i Hora</th>
+							<th class="py-4 px-6">Administrador (Email)</th>
+							<th class="py-4 px-6">Acció</th>
+							<th class="py-4 px-6">Taula / Mòdul</th>
+							<th class="py-4 px-6 text-center">ID</th>
+						</tr>
+					</thead>
+					<tbody class="divide-y divide-slate-50">
+						{% for log in logs %}
+							<tr class="hover:bg-slate-50/80 transition-colors group">
+								<td class="py-4 px-6">
+									<div class="flex flex-col items-center">
+										<span class="text-xs font-bold text-slate-700">{{ log.data|date('d/m/Y') }}</span>
+										<span class="text-[10px] text-slate-400 font-medium">{{ log.data|date('H:i:s') }}</span>
+									</div>
+								</td>
+								<td class="py-4 px-6">
+									<div class="flex items-center gap-3">
+										<div class="w-8 h-8 rounded-lg bg-primary text-white flex items-center justify-center font-black text-xs uppercase">
+											{{ log.usuari.email|first }}
+										</div>
+										<span class="text-sm font-semibold text-slate-600">{{ log.usuari.email }}</span>
+									</div>
+								</td>
+								<td class="py-4 px-6">
+									{% set color = 'bg-slate-100 text-slate-600' %}
+									{% if 'Creació' in log.accio %}
+										{% set color = 'bg-emerald-100 text-emerald-700' %}
+									{% elseif 'Eliminació' in log.accio %}
+										{% set color = 'bg-red-100 text-red-700' %}
+									{% elseif 'Actualització' in log.accio or 'Edició' in log.accio %}
+										{% set color = 'bg-amber-100 text-amber-700' %}
+									{% endif %}
+									<span class="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider {{ color }}">
+										{{ log.accio }}
+									</span>
+								</td>
+								<td class="py-4 px-6">
+									<span class="text-xs font-mono font-bold text-slate-400 uppercase">
+										{{ log.taula }}
+									</span>
+								</td>
+								<td class="py-4 px-6 text-center">
+									<span class="text-sm font-black text-slate-300">#{{ log.identificadorId }}</span>
+								</td>
+							</tr>
+						{% else %}
+							<tr>
+								<td colspan="5" class="py-12 text-center text-slate-400 italic text-sm">
+									Encara no hi ha activitat registrada.
+								</td>
+							</tr>
+						{% endfor %}
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</div>
+{% endblock %}

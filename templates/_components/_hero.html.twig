@@ -1,0 +1,19 @@
+<section class="relative overflow-hidden rounded-3xl min-h-[320px] md:h-[480px] flex items-center shadow-2xl mx-4 lg:mx-auto max-w-7xl">
+	<div class="absolute inset-0 z-0">
+		<img class="w-full h-full object-cover" src="{{ asset('images/hero-bg.avif') }}" alt="Estadi">
+		<div class="absolute inset-0 bg-gradient-to-r from-[#002045] via-[#002045]/80 to-transparent"></div>
+	</div>
+
+	<div class="relative z-10 max-w-2xl px-8 md:px-16">
+		<span class="bg-secondary text-white px-3 py-1 rounded-full text-[10px] font-bold tracking-widest uppercase mb-4 inline-block">
+			Temporada
+			{{ "now"|date("Y") }}
+		</span>
+		<h1 class="text-4xl md:text-7xl font-black text-white leading-[0.85] mb-6 tracking-tighter uppercase italic">
+			EL TORNEIG<br/><span class="text-secondary">DELS CAMPIONS</span>
+		</h1>
+		<p class="text-slate-200 text-sm md:text-lg font-medium leading-tight max-w-sm">
+			Consulta resultats, classificació i horaris en temps real.
+		</p>
+	</div>
+</section>

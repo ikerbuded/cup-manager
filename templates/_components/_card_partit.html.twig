@@ -1,0 +1,48 @@
+<div class="group bg-white p-4 md:p-6 rounded-2xl shadow-sm border border-slate-100 transition-all hover:shadow-md">
+	<div class="flex justify-between items-center mb-4 border-b border-slate-50 pb-2">
+		<span class="text-[9px] md:text-xs font-bold text-outline uppercase tracking-widest flex items-center gap-1.5">
+			<span class="w-1.5 h-1.5 rounded-full {% if partit.estat == 'En joc' %}bg-red-500 animate-pulse{% else %}bg-slate-300{% endif %}"></span>
+			{{ partit.estat }}
+		</span>
+		<span class="text-[10px] md:text-xs font-bold text-primary opacity-60">
+			{{ partit.dataPartit ? partit.dataPartit|date('d M • H:i') : 'Pendent' }}h
+		</span>
+	</div>
+
+	<div
+		class="grid grid-cols-3 items-center gap-2">
+		{# Local #}
+		<div class="flex flex-col items-center gap-2 text-center">
+			<div class="relative">
+				<div class="w-12 h-12 md:w-16 md:h-16 bg-slate-50 rounded-full p-2.5 shadow-inner border border-slate-100">
+					<img class="w-full h-full object-contain" src="{{ (partit.local and partit.local.escut) ? asset('uploads/escuts/' ~ partit.local.escut) : asset('images/default-escut.svg') }}" alt="Escut">
+				</div>
+				<div class="absolute bottom-0 right-0 w-5 h-5 rounded-full border-2 border-white shadow-sm" style="background-color: {{ partit.local.color|default('#ffffff') }}; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.1);"></div>
+			</div>
+			<span class="text-xs md:text-sm font-black text-primary uppercase leading-none truncate w-full">{{ partit.local ? partit.local.nom : 'TBD' }}</span>
+		</div>
+
+		<div class="flex flex-col items-center justify-center">
+			{% if partit.estat == 'Pendent' %}
+				<div class="bg-slate-100 px-4 py-1.5 rounded-full text-xs font-black text-slate-400">VS</div>
+			{% else %}
+				<div class="flex items-center gap-2 md:gap-4">
+					<span class="text-2xl md:text-4xl font-black text-primary">{{ partit.golsLocal }}</span>
+					<span class="text-slate-300 font-light">-</span>
+					<span class="text-2xl md:text-4xl font-black text-primary">{{ partit.golsVisitant }}</span>
+				</div>
+			{% endif %}
+		</div>
+
+		{# Visitant #}
+		<div class="flex flex-col items-center gap-2 text-center">
+			<div class="relative">
+				<div class="w-12 h-12 md:w-16 md:h-16 bg-slate-50 rounded-full p-2.5 shadow-inner border border-slate-100">
+					<img class="w-full h-full object-contain" src="{{ (partit.visitant and partit.visitant.escut) ? asset('uploads/escuts/' ~ partit.visitant.escut) : asset('images/default-escut.svg') }}" alt="Escut">
+				</div>
+				<div class="absolute bottom-0 left-0 w-5 h-5 rounded-full border-2 border-white shadow-sm" style="background-color: {{ partit.visitant.color|default('#cccccc') }}; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.1);"></div>
+			</div>
+			<span class="text-xs md:text-sm font-black text-primary uppercase leading-none truncate w-full">{{ partit.visitant ? partit.visitant.nom : 'TBD' }}</span>
+		</div>
+	</div>
+</div>
